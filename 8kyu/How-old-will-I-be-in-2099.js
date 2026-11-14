@@ -8,11 +8,20 @@
 
 // Good Luck!
 
-function  calculateAge(yrBorn, currentYr) {  
-    if(yrBorn ===currentYr){return "You were born this very year!"}
-    let result = currentYr - yrBorn
-    if(result < 0){ return `You will be born in ${Math.abs(result)} years`}
-    if( result>0 ) {return `You are ${result} years old.`}
+function  calculateAge(yrBorn, currentYr) { 
+    if (yrBorn === currentYr) {
+    return "You were born this very year!";
+    }
+
+    let result = currentYr - yrBorn;
+    let unit = Math.abs(result) === 1 ? "year" : "years";
+
+    if (result < 0) {
+        return `You will be born in ${Math.abs(result)} ${unit}.`;
+    }
+    if (result > 0) {
+        return `You are ${result} ${unit} old.`;
+    }
 }
 
 console.log(calculateAge(900, 2900))
